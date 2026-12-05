@@ -1,4 +1,11 @@
-const axios = require("axios");
+const ADMIN_LOG_MESSAGE = "🎀 Mini bot 🎀\n━━━━━━━━━━━━━━\nLe système de log automatique est activé. Les alertes seront envoyées uniquement en message privé aux administrateurs configurés.";
+
+function getAdminIDs() {
+  const configuredAdmins = global.GoatBot?.config?.adminBot;
+  return [...new Set((Array.isArray(configuredAdmins) ? configuredAdmins : [])
+    .map(id => String(id).trim())
+    .filter(Boolean))];
+}
 
 module.exports = {
   config: {
@@ -8,40 +15,62 @@ module.exports = {
     countDown: 5,
     role: 2,
     description: {
-      en: "Prévient l'administrateur lorsqu'il est ajouté dans un nouveau groupe."
+      fr: "Notifie les administrateurs en privé lorsque le bot rejoint un nouveau groupe.",
+      en: "Privately notifies administrators when the bot joins a new group."
     },
     category: "admin",
     guide: {
-      en: "Cette commande fonctionne automatiquement en arrière-plan."
+      fr: "Cette commande fonctionne automatiquement en arrière-plan.",
+      en: "This command runs automatically in the background."
     }
   },
 
-  onStart: async function ({ message }) {
-    try {
-      return message.reply("🎀 Mini bot 🎀\n━━━━━━━━━━━━━━\nLe système de log automatique est activé. Je notifierai le canal d'administration (2048742355726480) dès que je serai ajouté à un nouveau groupe.\n━━━━━━━━━━━━━━");
-    } catch (error) {
-      console.error(error);
+  onStart: async function ({ api }) {
+    const adminIDs = getAdminIDs();
+    if (!adminIDs.length) {
+      console.error("[logc] Aucun administrateur n'est configuré dans adminBot.");
+      return;
+    }
+
+    const results = await Promise.allSettled(
+      adminIDs.map(adminID => api.sendMessage(ADMIN_LOG_MESSAGE, adminID))
+    );
+    if (results.some(result => result.status === "rejected")) {
+      console.error("[logc] Impossible d'envoyer la confirmation de démarrage à un administrateur.");
     }
   },
 
   onEvent: async function ({ api, event, threadsData }) {
     try {
-      if (event.logMessageType === "log:subscribe") {
-        const botID = api.getCurrentUserID();
-        const { addedParticipants } = event.logMessageData;
+      if (event.logMessageType !== "log:subscribe") return;
 
-        if (addedParticipants.some(participant => participant.userFbId == botID)) {
-          const threadID = event.threadID;
-          const threadInfo = await threadsData.get(threadID) || {};
-          const threadName = threadInfo.threadName || "Groupe sans nom";
-          const adminID = "2048742355726480";
+      const botID = String(api.getCurrentUserID());
+      const addedParticipants = event.logMessageData?.addedParticipants || [];
+      if (!addedParticipants.some(participant => String(participant.userFbId) === botID)) return;
 
-          const logMessage = `🔔 ALERTE : Nouveau groupe\n\nLe bot vient d'être ajouté dans un groupe.\n\nNom du groupe : ${threadName}\nID du groupe : ${threadID}`;
+      const adminIDs = getAdminIDs();
+      if (!adminIDs.length) {
+        console.error("[logc] Aucun administrateur n'est configuré dans adminBot.");
+        return;
+      }
 
-          await api.sendMessage({
-            body: `🎀 Mini bot 🎀\n━━━━━━━━━━━━━━\n${logMessage}\n━━━━━━━━━━━━━━`
-          }, adminID);
-        }
+      const threadID = event.threadID;
+      const threadInfo = await threadsData.get(threadID).catch(() => null);
+      const threadName = threadInfo?.threadName || "Groupe sans nom";
+      const body = [
+        "🎀 Mini bot 🎀",
+        "━━━━━━━━━━━━━━",
+        "🔔 ALERTE : Nouveau groupe",
+        "Le bot vient d'être ajouté dans un groupe.",
+        `Nom du groupe : ${threadName}`,
+        `ID du groupe : ${threadID}`
+      ].join("\n");
+
+      const results = await Promise.allSettled(
+        adminIDs.map(adminID => api.sendMessage(body, adminID))
+      );
+      if (results.some(result => result.status === "rejected")) {
+        console.error("[logc] Impossible d'envoyer une alerte à un administrateur.");
       }
     } catch (error) {
       console.error("Erreur dans le logger d'ajout :", error);
