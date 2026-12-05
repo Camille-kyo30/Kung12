@@ -98,13 +98,13 @@
   },
   "autoRefreshFbstate": false,
   "autoReloginWhenChangeAccount": false,
-  "autoRestartWhenListenMqttError": false,
+  "autoRestartWhenListenMqttError": true,
   "restartListenMqtt": {
-    "enable": false,
+    "enable": true,
     "timeRestart": 3600000,
     "delayAfterStopListening": 2000,
     "logNoti": true,
-    "notes": "timeRestart and delayAfterStopListening are in milliseconds. Kept disabled to avoid periodic restarts"
+    "notes": "timeRestart and delayAfterStopListening are in milliseconds. Enables periodic listener restarts"
   },
   "notiWhenListenMqttError": {
     "notes": "Notification sent when the mqtt connection stops (locked account, spam block, ...). Set enable to true to use it",
