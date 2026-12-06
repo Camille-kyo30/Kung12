@@ -1,0 +1,183 @@
+/* === Noël — thème global du dashboard === */
+:root {
+  --christmas-red: #c83a44;
+  --christmas-red-dark: #7e1f28;
+  --christmas-green: #16794b;
+  --christmas-green-dark: #0b4b31;
+  --christmas-gold: #e8c36a;
+}
+
+html[data-bs-theme="dark"] body {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(232, 195, 106, .08), transparent 18rem),
+    radial-gradient(circle at 88% 8%, rgba(200, 58, 68, .12), transparent 24rem),
+    linear-gradient(145deg, #07170f 0%, #10251a 58%, #08150e 100%) !important;
+  background-attachment: fixed;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+body::before {
+  opacity: .42;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.9) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255,255,255,.65) 0 1.2px, transparent 1.8px);
+  background-size: 54px 54px, 83px 83px;
+  background-position: 0 0, 28px 21px;
+  animation: christmas-snow 18s linear infinite;
+}
+
+body::after {
+  opacity: .08;
+  background: repeating-linear-gradient(135deg, transparent 0 30px, rgba(232,195,106,.5) 31px 32px);
+  mask-image: linear-gradient(to bottom, #000, transparent 70%);
+}
+
+@keyframes christmas-snow {
+  from { background-position: 0 0, 28px 21px; }
+  to { background-position: 0 54px, 28px 104px; }
+}
+
+.navbar,
+.navbar-vertical,
+.sidebar,
+.card,
+.modal-content,
+.dropdown-menu,
+.toast,
+.autocomplete-items,
+.autocomplete-list {
+  border: 1px solid rgba(232, 195, 106, .18) !important;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .24), inset 0 1px rgba(255,255,255,.04) !important;
+}
+
+.card,
+.modal-content,
+.toast,
+.dropdown-menu {
+  background: linear-gradient(145deg, rgba(22, 121, 75, .16), rgba(8, 21, 14, .94)) !important;
+  backdrop-filter: blur(12px);
+}
+
+.card {
+  border-top: 3px solid var(--christmas-gold) !important;
+  border-radius: 16px !important;
+}
+
+.navbar,
+.navbar-vertical {
+  background: linear-gradient(90deg, rgba(126,31,40,.96), rgba(11,75,49,.96)) !important;
+  border-bottom: 2px solid rgba(232,195,106,.65) !important;
+}
+
+.navbar a,
+.navbar-vertical a,
+.nav-link.active,
+.sidebar a.active {
+  color: #fff8df !important;
+}
+
+.nav-link.active,
+.sidebar a.active {
+  background: linear-gradient(90deg, rgba(200,58,68,.65), rgba(232,195,106,.18)) !important;
+  border-left: 3px solid var(--christmas-gold);
+}
+
+.btn-primary,
+.btn-phoenix-primary {
+  --phoenix-btn-bg: var(--christmas-green) !important;
+  --phoenix-btn-border-color: var(--christmas-gold) !important;
+  --phoenix-btn-hover-bg: var(--christmas-green-dark) !important;
+  --phoenix-btn-hover-border-color: #f6df9f !important;
+  background: linear-gradient(135deg, var(--christmas-red), var(--christmas-green)) !important;
+  border: 1px solid var(--christmas-gold) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 18px rgba(200,58,68,.22);
+}
+
+.btn-primary:hover,
+.btn-phoenix-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.form-control,
+.form-select,
+textarea {
+  border-color: rgba(232,195,106,.28) !important;
+  background-color: rgba(4,18,11,.68) !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+textarea:focus {
+  border-color: var(--christmas-gold) !important;
+  box-shadow: 0 0 0 .22rem rgba(232,195,106,.12) !important;
+}
+
+.table {
+  --bs-table-bg: transparent;
+}
+
+.table > :not(caption) > * > * {
+  border-bottom-color: rgba(232,195,106,.14);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background: rgba(22,121,75,.06);
+}
+
+footer {
+  border-top: 1px solid rgba(232,195,106,.35) !important;
+  background: linear-gradient(90deg, transparent, rgba(22,121,75,.08), transparent);
+}
+
+h1, h2, h3,
+.card-title,
+.text-primary {
+  color: #f7df9a !important;
+}
+
+.badge,
+.label {
+  border: 1px solid rgba(232,195,106,.25);
+}
+
+.toast .progress:before {
+  background: linear-gradient(90deg, var(--christmas-red), var(--christmas-gold), var(--christmas-green));
+}
+
+.toast .check {
+  background: linear-gradient(135deg, var(--christmas-green), var(--christmas-red)) !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09140e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--christmas-red), var(--christmas-green));
+  border: 2px solid #09140e;
+  border-radius: 20px;
+}
+
+@media (max-width: 768px) {
+  body::before { opacity: .28; }
+  .card { border-radius: 12px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
