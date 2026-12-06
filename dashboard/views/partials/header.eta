@@ -6,10 +6,11 @@
 	<meta content="width=device-width, initial-scale=1" name="viewport" />
 	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQX[... ]">
 	<link rel="stylesheet" href="/css/phoenix.css">
 	<link rel="stylesheet" href="/css/dropzone.css">
 	<link rel="stylesheet" href="/css/custom.css">
+	<link rel="stylesheet" href="/css/christmas.css">
 
 	<title>Goat Bot</title>
 	<link rel="icon" href="/images/logo.png" type="image/icon type">
@@ -70,7 +71,6 @@
 			}
 			else if (window.getSelection) {
 				range = document.createRange();
-				range.selectNode(node);
 				sel = window.getSelection();
 				sel.removeAllRanges();
 				sel.addRange(range);
@@ -118,9 +118,7 @@
 							const newVal = val.slice(0, val.lastIndexOf(val2)) + this.getElementsByTagName("input")[0].value;
 							$("#" + inp.id).val(newVal);
 							closeAllLists();
-							el.highlightWithinTextarea({
-								highlight: arr.map(i => i.name)
-							});
+							el.highlightWithinTextarea({ highlight: arr.map(i => i.name) });
 							el.focus();
 						});
 						a.appendChild(b);
@@ -142,12 +140,10 @@
 					addActive(x);
 				}
 				else if (e.keyCode == 13) {
-					e.preventDefault();
+					e.preventEventDefault();
 					if (currentFocus > -1) {
 						if (x) x[currentFocus].getElementsByClassName("change-item")[0].click();
-						el.highlightWithinTextarea({
-							highlight: arr.map(i => i.name)
-						});
+						el.highlightWithinTextarea({ highlight: arr.map(i => i.name) });
 						el.focus();
 					}
 				}
