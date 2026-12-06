@@ -78,7 +78,7 @@ async function askAria(question, uid, name) {
 }
 
 function deco(text) {
-  return `🎀 Mini bot 🎀\n━━━━━━━━━━━━━━\n${text}\n━━━━━━━━━━━━━━`;
+  return `🎄 Mini bot de Noël 🎄\n🎅━━━━━━━━━━━━━━━━🎁\n${text}\n❄️━━━━━━━━━━━━━━━━🔔`;
 }
 
 async function handle({ message, event, question, commandName, usersData }) {
